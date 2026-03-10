@@ -95,6 +95,13 @@ const dlImg = async (githubToken, filePath, username) => {
     }
 
     await exec("git", ["add", filePath]);
+
+    const { outputData: statusOutput } = await exec("git", ["status", "--porcelain"]);
+    if (statusOutput.trim() === "") {
+      console.log("Badge unchanged, nothing to commit. Skipping.");
+      return;
+    }
+
     await exec("git", ["commit", "-m", commitMessage]);
     await exec("git", ["push"]);
   } catch (error) {
@@ -104,3 +111,4 @@ const dlImg = async (githubToken, filePath, username) => {
 };
 
 dlImg(GITHUB_TOKEN, FILEPATH, THM_USERNAME);
+
